@@ -1,0 +1,46 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Report {
+  id                   String   @id @default(cuid())
+  date                 DateTime @default(now())
+  content              String
+  score                Int
+  status               String
+  developer            String   @default("legacy")
+  estimatedTime        Int      @default(0)
+  expectedAiTime       Int      @default(0)
+  energyLevel          Int      @default(100)
+  fatigueState         String   @default("calm")
+  nightCommits         Int      @default(0)
+  healthRecommendation String?
+  /** Dernier horodatage de commit analysé pour cet audit ≈ push quotidien. */
+  pushAt               DateTime?
+  /** Valeur métier du push (0–100), pilotée par les priorités Mini CFO Digital uniquement. */
+  impactScore          Int      @default(0)
+  /** Estimation 0–100 de la complétion globale du MVP (vue au moment de l’audit). */
+  projectProgress      Int      @default(0)
+  /** Justification courte pour la direction / CFO. */
+  impactRationale      String?
+  /** Dette technique notable introduite ou aggravée par ce push. */
+  technicalDebt        Boolean  @default(false)
+  /** Pilier Auth & user_id — score 0–100 renvoyé par l’audit IA (diff réel). */
+  mvpBrickAuth         Int      @default(0)
+  /** Pilier Stripe / abonnements — score 0–100 (audit IA). */
+  mvpBrickStripe       Int      @default(0)
+  /** Pilier KPI / formules / DECIMAL — score 0–100 (audit IA). */
+  mvpBrickKpi          Int      @default(0)
+  /** Pilier Admin / santé — score 0–100 (audit IA). */
+  mvpBrickAdmin        Int      @default(0)
+}
